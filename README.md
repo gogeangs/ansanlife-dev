@@ -101,10 +101,19 @@ Supabase 없이 빌드하면 예시 광고가 나오고, 설문 응답은 기기
 
 브라우저용 지도 키는 페이지 소스에 그대로 보이므로 반드시 2번의 웹사이트 제한을 걸어 두세요. 키는 저장소에 커밋하지 말고 빌드할 때만 넣습니다.
 
-## 배포 (예: GitHub Pages)
+## 배포 (sari.kr · GitHub Pages + GitHub Actions)
 
-저장소 Settings › Pages › Branch `main` / root 로 설정하면 `index.html` 이 바로 열립니다.
-카메라 실시간 화면과 GPS 는 **HTTPS** 에서만 동작하므로 Pages 같은 HTTPS 호스팅에서 시험하세요.
+`feature/camera-gps` 에 push 하면 GitHub Actions([.github/workflows/pages.yml](.github/workflows/pages.yml))가 `build.py` 로 빌드해서 GitHub Pages(sari.kr)에 올립니다. 1분쯤 걸리고, 진행은 저장소 Actions 탭에서 봅니다.
+
+- **빌드 값:** 저장소 Secret `BUILD_ENV`(Settings › Secrets and variables › Actions)에서 꺼냅니다. 내용은 `build.env` 와 같고 `OPERCENT_TEST_KEY` 줄만 뺍니다. 그래서 key 가 저장소에 커밋되지 않습니다.
+- **key 를 바꿀 때:** `BUILD_ENV` 를 고친 뒤 Actions 탭 › 마지막 실행 기록 › **Re-run all jobs**. (Run workflow 버튼은 이 파일이 기본 브랜치 `main` 에 없어서 보이지 않습니다.)
+- **검사:** 지도·API·Supabase·오퍼센트 운영 key 가 빌드에 다 들어갔는지, 테스트 key 가 안 들어갔는지 봅니다. 틀리면 배포하지 않고 sari.kr 은 그 전 판 그대로입니다.
+- **Source 가 아직 브랜치일 때:** Pages Source 가 'Deploy from a branch' 면 빌드·검사만 하고 배포는 건너뜁니다(경고만 표시). 그동안 sari.kr 은 예전처럼 브랜치에서 나갑니다.
+- **올리는 파일:** `index.html`, `admin.html`, `privacy.html`, `location-terms.html`, `manifest.webmanifest`, `sw.js`, `favicon.ico`, `CNAME`, `assets/`, `data/` 만 올립니다(`docs/`·`server/`·`supabase/` 등은 안 올림). 화면에서 새 파일을 쓰게 되면 워크플로의 'Collect site files' 에 넣어 주세요.
+- **Pages 설정:** Settings › Pages › Source = **GitHub Actions**, Custom domain `sari.kr`, Enforce HTTPS. Settings › Environments › github-pages › Deployment branches 에 `feature/camera-gps`.
+- **되돌리기:** 커밋을 되돌려 push 하거나, Actions 탭의 예전 실행 기록에서 Re-run all jobs.
+
+카메라 실시간 화면과 GPS 는 **HTTPS** 에서만 동작하므로 sari.kr 같은 HTTPS 주소에서 시험하세요.
 
 ## 폴더 구조
 
@@ -113,6 +122,7 @@ Supabase 없이 빌드하면 예시 광고가 나오고, 설문 응답은 기기
 | `src/app.template.html` | 앱 원본 (CSS + JS 한 파일). 수정은 여기서 |
 | `build.py` | 템플릿 → `index.html` 빌드, `--inline` 은 이미지 내장 단일 파일 |
 | `build.env` | 빌드 값(키·주소). 커밋 안 됨, 각자 만들어 씀 |
+| `.github/workflows/pages.yml` | sari.kr 배포(빌드 → 검사 → Pages). 빌드 값은 Secret `BUILD_ENV` |
 | `index.html` | 빌드 결과. 지금은 Supabase(서울, 공개 키)만 연결해 빌드됨. 네이버 키·API 서버는 아직 |
 | `manifest.webmanifest`, `sw.js` | 앱 설치(PWA) · 오프라인 |
 | `data/notices.json` | Supabase 를 쓰기 전 임시 공지 원문 (서버가 번역) |

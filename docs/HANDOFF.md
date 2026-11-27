@@ -52,7 +52,7 @@
 
 ## 서비스 주소 (2026-11-15)
 
-- **https://sari.kr** — 자체 도메인(닷네임코리아 등록, 만료 2027-11-15). GitHub Pages(`gogeangs/ansanlife-dev`, 브랜치 `feature/camera-gps`, 루트의 `CNAME` 파일)로 연결
+- **https://sari.kr** — 자체 도메인(닷네임코리아 등록, 만료 2027-11-15). GitHub Pages(`gogeangs/ansanlife-dev`)로 연결. 2026-11-27부터 `feature/camera-gps` 에 push 하면 GitHub Actions(`.github/workflows/pages.yml`)가 Secret `BUILD_ENV` 로 빌드해 올림(Pages Source = GitHub Actions, 도메인은 Settings › Pages › Custom domain). 그 전에는 브랜치의 파일을 그대로 보여 주는 방식이었음
 - DNS(닷네임): A 4개(185.199.108~111.153), `www` CNAME → gogeangs.github.io. www.sari.kr·gogeangs.github.io/ansanlife-dev 는 sari.kr 로 자동 이동
 - 관리 페이지: https://sari.kr/admin.html · 처리방침: /privacy.html · 위치기반서비스 약관: /location-terms.html
 - 새 주소를 쓰려면 함께 바꿔야 하는 곳: Supabase Edge Function `ALLOWED_ORIGIN`(supabase/build_edge.py), 네이버 지도 Application 'ansanlife' Web 서비스 URL(현재 https://sari.kr, https://gogeangs.github.io)
@@ -138,7 +138,7 @@ Figma 색상 변수 컬렉션 "Ansan Life" (color/accent, deep, sage, background
 | 보류 | 번역 원어민 검수 | 2026-11-15 진행하지 않기로 함. 이용자 의견이 들어오면 고침 |
 | 낮음 | 빈 정보 채우기 | 관공서 2곳 주소, 대형폐기물 수수료, 병원 사진 |
 | 낮음 | 하늘색 인트로 이미지 고해상도 교체 | 지금은 390×700 캡처 |
-| 높음 | 일자리: key 를 저장소에서 빼기 · 지역 코드 | 2026-11-20 운영 key 가 든 `index.html` 을 커밋해 배포함(Pages 가 브랜치의 `index.html` 을 그대로 보여 주는 구조). 오퍼센트는 key 를 저장소에 커밋하지 말라고 요청 → GitHub Actions 배포(Secrets `BUILD_ENV` 에 build.env 내용, Pages Source 를 GitHub Actions 로, Environments › github-pages 에 `feature/camera-gps` 허용) 또는 Supabase 설정 표에서 읽기로 옮길 것. 테스트 key 는 커밋하는 빌드에서 뺌(`OPERCENT_TEST_KEY= python3 build.py`). 오퍼센트에 게시 중인 공고는 아직 테스트 공고 3건(테스트카페 등)이고 지역 코드도 시험용(`TEST_GANA` 안산역 등) → 실제 공고·시군구 다섯 자리 코드(`31091` 안산 단원구 등)로 바뀌는지 확인. '내 지역' 탭은 근무지 주소로도 판단해 코드가 시험용이어도 안산 공고는 나옴. 공고가 500건을 넘으면 받는 방식(전체 목록)과 key 한도를 다시 정할 것. 처리방침 '처리위탁과 국외 이전' 표에 오퍼센트(공고 조회 시 접속 IP 전달) 추가 여부 검토 |
+| 높음 | 일자리: key 를 저장소에서 빼기 · 지역 코드 | 2026-11-20 운영 key 가 든 `index.html` 을 커밋해 배포함(그때 Pages 는 브랜치의 `index.html` 을 그대로 보여 주는 구조). 오퍼센트는 key 를 저장소에 커밋하지 말라고 요청 → 2026-11-27 GitHub Actions 배포로 바꿈(README '배포'). 남은 것: ① Actions 배포를 sari.kr 에서 확인한 뒤 `index.html`·`admin.html` 을 저장소에서 빼기(`.gitignore`) ② 옛 운영 key 는 공개 저장소의 커밋 기록(`4b3efe2` 이후)에 남아 있으니 오퍼센트에 운영 key 재발급 요청 → Secret `BUILD_ENV` 교체 → Re-run → 옛 key 폐기 요청. 오퍼센트에 게시 중인 공고는 아직 테스트 공고 3건(테스트카페 등)이고 지역 코드도 시험용(`TEST_GANA` 안산역 등) → 실제 공고·시군구 다섯 자리 코드(`31091` 안산 단원구 등)로 바뀌는지 확인. '내 지역' 탭은 근무지 주소로도 판단해 코드가 시험용이어도 안산 공고는 나옴. 공고가 500건을 넘으면 받는 방식(전체 목록)과 key 한도를 다시 정할 것. 처리방침 '처리위탁과 국외 이전' 표에 오퍼센트(공고 조회 시 접속 IP 전달) 추가 여부 검토 |
 
 ## 확인된 정보와 출처
 

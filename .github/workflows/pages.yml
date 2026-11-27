@@ -1,0 +1,94 @@
+# 안산살이(sari.kr) 배포: feature/camera-gps 에 push 하면 GitHub 이 빌드해서 GitHub Pages 에 올림.
+# - 빌드 값(지도·API·Supabase·오퍼센트 key)은 저장소 Secret BUILD_ENV 에서 꺼냄.
+#   BUILD_ENV = 내 컴퓨터 build.env 내용 그대로, 단 OPERCENT_TEST_KEY 줄은 뺌(localhost 전용).
+#   그래서 key 가 저장소(커밋)에는 남지 않음. 방문자 화면 소스에는 보임(브라우저 key 라 피할 수 없음).
+# - sari.kr 에는 화면에 필요한 파일만 올림(docs/·server/·supabase/·build.py 등은 안 올림).
+# - Pages 설정: Settings › Pages › Source = GitHub Actions,
+#   Settings › Environments › github-pages › Deployment branches 에 feature/camera-gps 허용.
+# - 다시 배포: Actions 탭 › 이 실행 기록 › Re-run all jobs (key 를 바꾼 뒤에도 이렇게 하면 새 값으로 빌드).
+# - Source 가 아직 'Deploy from a branch' 이면 빌드·검사만 하고 배포(deploy)는 건너뜀(실패로 표시하지 않음).
+#   그동안 sari.kr 은 예전처럼 브랜치에서 나감. Source 를 바꾼 뒤 Re-run 하거나 다음 push 부터 이 파일로 배포됨.
+name: Deploy sari.kr
+
+on:
+  push:
+    branches: [feature/camera-gps]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      pages_ready: ${{ steps.pages.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Pages Source 확인 (GitHub Actions 로 바뀌었는지)
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          t=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null || true)
+          echo "Pages build_type: ${t:-알 수 없음}"
+          if [ "$t" = "workflow" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Pages Source 가 아직 GitHub Actions 가 아니라서(지금: ${t:-알 수 없음}) 빌드·검사만 하고 배포는 건너뜁니다. sari.kr 은 지금처럼 브랜치에서 나갑니다."
+          fi
+
+      - name: Build (build.env ← Secret BUILD_ENV)
+        env:
+          BUILD_ENV: ${{ secrets.BUILD_ENV }}
+        run: |
+          if [ -z "$BUILD_ENV" ]; then
+            echo "::error::Secret BUILD_ENV 가 없습니다. Settings › Secrets and variables › Actions 에 build.env 내용을 넣어 주세요."
+            exit 1
+          fi
+          printf '%s\n' "$BUILD_ENV" > build.env
+          OPERCENT_TEST_KEY= python3 build.py | tee build.log
+          rm -f build.env
+
+      - name: Check build values
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          grep -q 'naver map: on' build.log || fail "네이버 지도 key(NAVER_KEY)가 빌드에 없습니다"
+          grep -q 'api: https://' build.log || fail "API 주소(API_URL)가 빌드에 없습니다"
+          grep -q 'supabase: on' build.log || fail "Supabase(SUPABASE_URL·SUPABASE_ANON_KEY)가 빌드에 없습니다"
+          grep -q 'jobs: live' build.log || fail "오퍼센트 운영 key(OPERCENT_KEY)가 빌드에 없습니다"
+          if grep -q 'opc_test_' index.html admin.html; then fail "오퍼센트 테스트 key 가 빌드에 들어갔습니다. BUILD_ENV 에서 OPERCENT_TEST_KEY 줄을 빼 주세요"; fi
+
+      - name: Collect site files
+        run: |
+          mkdir _site
+          cp index.html admin.html privacy.html location-terms.html manifest.webmanifest sw.js favicon.ico CNAME _site/
+          cp -R assets data _site/
+          ls -R _site
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.pages_ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
