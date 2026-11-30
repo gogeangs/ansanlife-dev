@@ -401,6 +401,53 @@ textarea.in{resize:vertical;line-height:1.6}
 .npin span{font:700 11px/1.2 var(--sans);background:#fff;color:var(--ink);border-radius:8px;padding:3px 7px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.15);margin-top:4px}
 .npin.home b{background:var(--deep)}
 
+/* ---------- 2026-11 화면 개편 (하단 탭 · 새 홈 · 커뮤니티 · 동네 인증) — 기존 디자인 그대로 ---------- */
+.scr.has-tab{bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:calc(62px + env(safe-area-inset-bottom,0px));padding:0 6px env(safe-area-inset-bottom,0px);display:flex;background:#fff;border-top:1px solid var(--hair);z-index:6}
+.tabbar button{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:#8A908E;min-width:0}
+.tabbar button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tabbar button i{position:absolute;top:0;left:50%;width:0;height:2px;background:var(--accent);border-radius:1px;transform:translateX(-50%);transition:width .2s}
+.tabbar button[aria-current="page"]{color:var(--deep);font-weight:700}
+.tabbar button[aria-current="page"] i{width:22px}
+.u2-search{display:flex;align-items:center;gap:10px;height:50px;border-radius:16px;background:var(--bg);padding:0 16px;font-size:14px;color:var(--muted);text-align:left;width:100%;flex:none}
+.u2-search.as-in input{border:0;outline:0;background:none;font:inherit;font-size:16px;color:var(--ink);flex:1;min-width:0}
+.u2-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.u2-q{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px 12px;border-radius:18px;background:var(--bg);font-size:12px;font-weight:700;text-align:center;line-height:1.25}
+.u2-q:disabled{opacity:.4;cursor:default}
+.u2-hs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -24px;padding:0 24px;scroll-snap-type:x proximity}
+.u2-hs::-webkit-scrollbar{display:none}
+.u2-jm{flex:none;width:240px;scroll-snap-align:start}
+.u2-jm.mskel{height:120px}
+.u2-clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.u2-one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.u2-more{display:inline-flex;align-items:center;gap:4px;font-family:var(--sans);font-size:12px;font-weight:600;color:var(--muted);flex:none}
+.u2-av{border-radius:50%;overflow:hidden;flex:none;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);background:var(--bg);vertical-align:middle}
+.u2-av svg{width:100%;height:100%;display:block}
+.u2-res{display:inline-flex;align-items:center;gap:3px;color:var(--deep);font-weight:700;font-size:11px}
+.u2-tags{display:flex;gap:6px;flex-wrap:wrap}
+.u2-tags .jchip{background:#fff;padding:4px 9px;font-size:11px;display:inline-flex;align-items:center;gap:4px}
+.jchip.hot{background:var(--accent-soft);color:#B23A2E}
+.u2-warn{background:var(--accent-soft)}
+.u2-link{color:var(--deep);font-weight:700;text-decoration:underline;font-size:inherit}
+.u2-opt{position:relative;cursor:pointer}
+.u2-opt input,.u2-agree input{position:absolute;opacity:0;pointer-events:none}
+.u2-opt:has(input:checked){background:#fff;box-shadow:inset 0 0 0 1.5px var(--deep)}
+.u2-rd{width:22px;height:22px;border-radius:50%;border:2px solid var(--hair);flex:none;display:grid;place-items:center;background:#fff}
+.u2-opt input:checked+.u2-rd{border-color:var(--deep)}
+.u2-opt input:checked+.u2-rd::after{content:'';width:10px;height:10px;border-radius:50%;background:var(--deep)}
+.u2-ck{width:22px;height:22px;border-radius:7px;border:2px solid var(--hair);flex:none;display:grid;place-items:center;background:#fff}
+input:checked+.u2-ck{background:var(--deep);border-color:var(--deep)}
+input:checked+.u2-ck::after{content:'';width:10px;height:5px;border:2.5px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+input:disabled+.u2-ck{opacity:.4}
+.u2-agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;cursor:pointer;position:relative}
+.btn:disabled{opacity:.45;cursor:default}
+.u2-spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:u2spin 1s linear infinite}
+@keyframes u2spin{to{transform:rotate(360deg)}}
+.u2-cbar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--hair);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;z-index:3;flex:none}
+.u2-np summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer}
+.u2-np summary::-webkit-details-marker{display:none}
+.u2-mapw{border-radius:20px;overflow:hidden;aspect-ratio:3/2;flex:none}
+.u2-map{width:100%;height:100%;display:block}
 </style>
 
 <div id="stage">
@@ -1995,6 +2042,395 @@ SCR.jdetail=()=>{const J=st.jobs,t=JT(),p=J.item;if(!p)return SCR.jobs();const c
   <div class="spacer"></div>
  </div>${foot}</div>`;};
 app.addEventListener('change',e=>{if(e.target&&e.target.id==='jvisa'){st.jobs.visa=e.target.value;jSave('visa',st.jobs.visa);jRefilter();}});
+
+/* ---------- 2026-11 화면 개편 (하단 탭 · 새 홈 · 커뮤니티 · 동네 인증 · 일자리) 문구 ---------- */
+const U2T={
+ en:{tabs:['Home','Community','Jobs','Life info','My'],greet:['Good morning','Good afternoon','Good evening'],need:'What do you need today?',search:'Search recycling, jobs, posts',
+  tonight:'Tonight',putOut:(l,h)=>`Put out ${l} after ${h}`,noPick:'No collection tonight',quick:['Recycling','Bus','Hospitals','Help desk'],
+  jobsIn:c=>`Jobs in ${c}`,seeAll:'See all',commIn:c=>`${c} community`,commT:'Community',commSub:c=>`Everyone in ${c}, in your language.`,shownIn:l=>`Posts in other languages are shown in ${l}.`,
+  latest:'Latest',popular:'Popular',resident:'Resident',residentOf:c=>`${c} resident`,trFrom:l=>`Translated from ${l}`,autoTr:l=>`Auto-translated from ${l}`,showOrig:'Show original',showTr:'Show translation',
+  offAtt:'Official info attached',offT:'Official information',offB:'Visa and stay rules change often. Answers here come from other residents, not officials. Please check the official sources.',hiKorea:'Hi Korea',call:'Call 1345',
+  helpful:'Helpful',comments:'Comments',cmtPh:'Write a comment in any language',verifyCmt:'Verify your neighborhood to comment',commTitle:c=>`${c} Community`,nickPw:'Nickname · password (to edit or delete later)',
+  newPost:'New post',post:'Post',postingTo:c=>`Posting to ${c}`,postingSub:c=>`Write in any language. Everyone in ${c} reads it in their own language.`,titlePh:'Title',bodyPh:'What would you like to share?',
+  moneyT:'Be careful with money posts',moneyB:'Posts about sending money are often used for scams. Use only registered remittance services, and never send money to someone you met here.',noContact:'Phone numbers, messenger IDs and account numbers can’t be posted. This keeps spam out of the community.',writingIn:l=>`Writing in ${l}`,rulesT:'Community rules',
+  repT:'Report this post',repTc:'Report this comment',repSub:'The writer won’t know who reported it.',reason:'Reason',reasons:[['scam','Scam or fraud','Asks for money, fake jobs or rooms'],['broker','Illegal visa or job broker','Offers visas or work for a fee'],['spam','Spam or ads','Repeated posts, promotions'],['hate','Hate or harassment','Attacks a person or a group'],['danger','Dangerous wrong information','Could cause legal or health problems'],['other','Something else','Tell us in a few words']],otherPh:'A few words (optional)',block:n=>`Also block ${n}`,blockSub:'You won’t see their posts or comments.',sendRep:'Send report',cancel:'Cancel',blocked:'Blocked. You won’t see their posts.',
+  gateT:c=>`Only ${c} residents can post`,gateB:c=>`Anyone can read. To write posts and comments, show that you live in ${c}. It takes about 10 seconds.`,gateP:['Real neighbors, fewer scammers','Your exact location is never saved'],verifyBtn:'Verify my neighborhood',keepReading:'Keep reading',
+  vT:'Verify your neighborhood',vB:'We check once which city you are in right now. Then you can post and comment with a resident badge.',howT:'How we use your location',how:['Used only once, when you tap the button below.','We save only your city name, never your exact location.','Moved? Verify again anytime in My.'],agree:'I agree to the Location Service Terms',req:'(required)',checkLoc:'Check my location',locating:'Checking your location…',locFail:'Couldn’t get your location. Allow location for this browser and try again.',outside:'You seem to be outside Korea. Verification works only in Korea.',
+  youIn:'You are in',onlySaved:c=>`Only “${c}” will be saved. Your location on this map is deleted right after.`,verifyAs:c=>`Verify as ${c} resident`,checkAgain:'Not right? Check again',
+  welcome:'Welcome, neighbor',welcomeB:c=>`You are now verified in ${c}. This badge shows next to your name.`,done:c=>[`Write posts and comments in ${c}`,'Write in your language. Others read it in theirs.'],firstPost:'Write my first post',you:'You',
+  myT:'My',neighbor:'Neighbor',notVer:'Neighborhood not verified',verifyAgain:'Verify again',lang:'Language',homeAddr:'Home address',locSet:'Location settings',
+  lifeT:'Life info',jobsT:c=>`Jobs in ${c}`,jobsSub:'Job postings from Opercent.',myVisa:v=>`My visa: ${v} · showing jobs you can apply for`,setVisa:'Choose your visa to see jobs you can apply for',change:'Change',choose:'Choose',neverPay:'Never pay to get a job. Anyone asking for a fee for a job or visa may be breaking the law.',getHelp:'Get help',applyNote:'Applying opens the job page on Opercent',
+  searchT:'Search',noRes:'No results',secMenu:'Life info',secPosts:'Community',secJobs:'Jobs'},
+ vi:{tabs:['Trang chủ','Cộng đồng','Việc làm','Thông tin','Tôi'],greet:['Chào buổi sáng','Chào buổi chiều','Chào buổi tối'],need:'Hôm nay bạn cần gì?',search:'Tìm rác tái chế, việc làm, bài viết',
+  tonight:'Tối nay',putOut:(l,h)=>`Bỏ ${l} sau ${h}`,noPick:'Tối nay không thu gom',quick:['Phân loại rác','Xe buýt','Bệnh viện','Hỗ trợ'],
+  jobsIn:c=>`Việc làm ở ${c}`,seeAll:'Xem tất cả',commIn:c=>`Cộng đồng ${c}`,commT:'Cộng đồng',commSub:c=>`Mọi người ở ${c}, bằng ngôn ngữ của bạn.`,shownIn:l=>`Bài viết ngôn ngữ khác được hiển thị bằng ${l}.`,
+  latest:'Mới nhất',popular:'Phổ biến',resident:'Cư dân',residentOf:c=>`Cư dân ${c}`,trFrom:l=>`Dịch từ ${l}`,autoTr:l=>`Tự động dịch từ ${l}`,showOrig:'Xem bản gốc',showTr:'Xem bản dịch',
+  offAtt:'Có thông tin chính thức',offT:'Thông tin chính thức',offB:'Quy định visa và cư trú thay đổi thường xuyên. Câu trả lời ở đây là của cư dân khác, không phải cơ quan nhà nước. Hãy kiểm tra nguồn chính thức.',hiKorea:'Hi Korea',call:'Gọi 1345',
+  helpful:'Hữu ích',comments:'Bình luận',cmtPh:'Viết bình luận bằng ngôn ngữ bất kỳ',verifyCmt:'Xác minh khu phố để bình luận',commTitle:c=>`Cộng đồng ${c}`,nickPw:'Biệt danh · mật khẩu (để sửa hoặc xóa sau)',
+  newPost:'Bài mới',post:'Đăng',postingTo:c=>`Đăng lên ${c}`,postingSub:c=>`Viết bằng ngôn ngữ bất kỳ. Mọi người ở ${c} đọc bằng ngôn ngữ của họ.`,titlePh:'Tiêu đề',bodyPh:'Bạn muốn chia sẻ điều gì?',
+  moneyT:'Cẩn thận với bài về tiền',moneyB:'Bài về chuyển tiền thường bị dùng để lừa đảo. Chỉ dùng dịch vụ chuyển tiền đã đăng ký và đừng gửi tiền cho người quen ở đây.',noContact:'Không được đăng số điện thoại, ID nhắn tin hay số tài khoản. Điều này giúp cộng đồng tránh spam.',writingIn:l=>`Đang viết bằng ${l}`,rulesT:'Quy định cộng đồng',
+  repT:'Báo cáo bài này',repTc:'Báo cáo bình luận này',repSub:'Người viết sẽ không biết ai đã báo cáo.',reason:'Lý do',reasons:[['scam','Lừa đảo','Đòi tiền, việc làm hoặc phòng giả'],['broker','Môi giới visa/việc làm trái phép','Hứa visa hoặc việc làm có thu phí'],['spam','Spam hoặc quảng cáo','Đăng lặp lại, quảng bá'],['hate','Thù ghét hoặc quấy rối','Công kích một người hoặc nhóm'],['danger','Thông tin sai nguy hiểm','Có thể gây hại về pháp lý hoặc sức khỏe'],['other','Lý do khác','Viết vài chữ']],otherPh:'Vài chữ (không bắt buộc)',block:n=>`Chặn luôn ${n}`,blockSub:'Bạn sẽ không thấy bài và bình luận của họ.',sendRep:'Gửi báo cáo',cancel:'Hủy',blocked:'Đã chặn. Bạn sẽ không thấy bài của họ.',
+  gateT:c=>`Chỉ cư dân ${c} mới được đăng`,gateB:c=>`Ai cũng đọc được. Để viết bài và bình luận, hãy xác nhận bạn sống ở ${c}. Chỉ mất khoảng 10 giây.`,gateP:['Hàng xóm thật, ít lừa đảo hơn','Không bao giờ lưu vị trí chính xác của bạn'],verifyBtn:'Xác minh khu phố',keepReading:'Tiếp tục đọc',
+  vT:'Xác minh khu phố',vB:'Chúng tôi kiểm tra một lần xem bạn đang ở thành phố nào. Sau đó bạn có thể đăng bài và bình luận với huy hiệu cư dân.',howT:'Cách chúng tôi dùng vị trí',how:['Chỉ dùng một lần, khi bạn bấm nút bên dưới.','Chỉ lưu tên thành phố, không bao giờ lưu vị trí chính xác.','Chuyển nhà? Xác minh lại bất cứ lúc nào trong mục Tôi.'],agree:'Tôi đồng ý với Điều khoản dịch vụ vị trí',req:'(bắt buộc)',checkLoc:'Kiểm tra vị trí',locating:'Đang kiểm tra vị trí…',locFail:'Không lấy được vị trí. Hãy cho phép trình duyệt dùng vị trí rồi thử lại.',outside:'Có vẻ bạn đang ở ngoài Hàn Quốc. Chỉ xác minh được ở Hàn Quốc.',
+  youIn:'Bạn đang ở',onlySaved:c=>`Chỉ lưu “${c}”. Vị trí trên bản đồ này sẽ bị xóa ngay sau đó.`,verifyAs:c=>`Xác minh là cư dân ${c}`,checkAgain:'Không đúng? Kiểm tra lại',
+  welcome:'Chào mừng hàng xóm',welcomeB:c=>`Bạn đã được xác minh ở ${c}. Huy hiệu này hiện bên cạnh tên bạn.`,done:c=>[`Viết bài và bình luận ở ${c}`,'Viết bằng ngôn ngữ của bạn. Người khác đọc bằng ngôn ngữ của họ.'],firstPost:'Viết bài đầu tiên',you:'Bạn',
+  myT:'Tôi',neighbor:'Hàng xóm',notVer:'Chưa xác minh khu phố',verifyAgain:'Xác minh lại',lang:'Ngôn ngữ',homeAddr:'Địa chỉ nhà',locSet:'Cài đặt vị trí',
+  lifeT:'Thông tin sinh hoạt',jobsT:c=>`Việc làm ở ${c}`,jobsSub:'Tin tuyển dụng từ Opercent.',myVisa:v=>`Visa của tôi: ${v} · đang hiện việc bạn có thể ứng tuyển`,setVisa:'Chọn visa để xem việc bạn có thể ứng tuyển',change:'Đổi',choose:'Chọn',neverPay:'Đừng bao giờ trả tiền để có việc. Người đòi phí để xin việc hoặc visa có thể đang phạm pháp.',getHelp:'Hỏi trợ giúp',applyNote:'Ứng tuyển sẽ mở trang tuyển dụng trên Opercent',
+  searchT:'Tìm kiếm',noRes:'Không có kết quả',secMenu:'Thông tin sinh hoạt',secPosts:'Cộng đồng',secJobs:'Việc làm'},
+ ko:{tabs:['홈','커뮤니티','일자리','생활정보','My'],greet:['좋은 아침이에요','좋은 오후예요','좋은 저녁이에요'],need:'오늘 무엇이 필요하세요?',search:'분리배출, 일자리, 글 검색',
+  tonight:'오늘 밤',putOut:(l,h)=>`${h} 이후 ${l} 내놓기`,noPick:'오늘 밤은 수거하지 않아요',quick:['분리배출','버스','병원','도움 창구'],
+  jobsIn:c=>`${c} 일자리`,seeAll:'전체 보기',commIn:c=>`${c} 커뮤니티`,commT:'커뮤니티',commSub:c=>`${c} 주민 누구나, 내 언어로.`,shownIn:l=>`다른 언어로 쓴 글은 ${l}로 번역해 보여드려요.`,
+  latest:'최신',popular:'인기',resident:'주민',residentOf:c=>`${c} 주민`,trFrom:l=>`${l}에서 번역`,autoTr:l=>`${l}에서 자동 번역`,showOrig:'원문 보기',showTr:'번역 보기',
+  offAtt:'공식 안내 첨부',offT:'공식 안내',offB:'비자·체류 규정은 자주 바뀌어요. 여기 답변은 공무원이 아닌 주민이 쓴 것이니 꼭 공식 안내를 확인하세요.',hiKorea:'하이코리아',call:'1345 전화',
+  helpful:'도움돼요',comments:'댓글',cmtPh:'어떤 언어로든 댓글 쓰기',verifyCmt:'동네 인증 후 댓글을 쓸 수 있어요',commTitle:c=>`${c} 커뮤니티`,nickPw:'닉네임 · 비밀번호 (나중에 고치거나 지울 때 필요)',
+  newPost:'새 글',post:'올리기',postingTo:c=>`${c}에 올려요`,postingSub:c=>`어떤 언어로 써도 ${c} 주민은 각자의 언어로 읽어요.`,titlePh:'제목',bodyPh:'이웃과 나누고 싶은 이야기를 적어 주세요',
+  moneyT:'돈 관련 글은 조심하세요',moneyB:'송금 관련 글은 사기에 자주 쓰여요. 등록된 송금 업체만 이용하고, 여기서 알게 된 사람에게 돈을 보내지 마세요.',noContact:'전화번호, 메신저 아이디, 계좌번호는 쓸 수 없어요. 커뮤니티를 스팸에서 지키기 위해서예요.',writingIn:l=>`${l}로 쓰는 중`,rulesT:'커뮤니티 규칙',
+  repT:'이 글 신고하기',repTc:'이 댓글 신고하기',repSub:'누가 신고했는지 글쓴이는 알 수 없어요.',reason:'신고 이유',reasons:[['scam','사기','돈 요구, 가짜 일자리·방'],['broker','불법 비자·취업 브로커','돈을 받고 비자나 일자리를 알선'],['spam','스팸·광고','같은 글 반복, 홍보'],['hate','혐오·괴롭힘','특정 사람이나 집단을 공격'],['danger','위험한 잘못된 정보','법적·건강 문제를 일으킬 수 있음'],['other','기타','짧게 적어 주세요']],otherPh:'짧게 적어 주세요 (선택)',block:n=>`${n} 님도 차단하기`,blockSub:'이 사람의 글과 댓글이 보이지 않아요.',sendRep:'신고 보내기',cancel:'취소',blocked:'차단했어요. 이 사람의 글이 보이지 않아요.',
+  gateT:c=>`${c} 주민만 글을 쓸 수 있어요`,gateB:c=>`읽기는 누구나 할 수 있어요. 글과 댓글을 쓰려면 ${c}에 사는지 확인해 주세요. 10초면 끝나요.`,gateP:['진짜 이웃, 줄어드는 사기','정확한 위치는 저장하지 않아요'],verifyBtn:'동네 인증하기',keepReading:'계속 읽기',
+  vT:'동네 인증하기',vB:'지금 어느 시에 있는지 한 번만 확인해요. 그다음부터 주민 배지를 달고 글과 댓글을 쓸 수 있어요.',howT:'위치는 이렇게 써요',how:['아래 버튼을 누를 때 한 번만 써요.','시 이름만 저장하고, 정확한 위치는 저장하지 않아요.','이사했나요? My에서 언제든 다시 인증할 수 있어요.'],agree:'위치기반서비스 이용약관에 동의합니다',req:'(필수)',checkLoc:'내 위치 확인하기',locating:'위치를 확인하는 중…',locFail:'위치를 가져오지 못했어요. 브라우저의 위치 권한을 허용하고 다시 시도해 주세요.',outside:'한국 밖에 계신 것 같아요. 동네 인증은 한국에서만 할 수 있어요.',
+  youIn:'지금 계신 곳',onlySaved:c=>`“${c}”만 저장해요. 지도 위의 위치는 바로 지워요.`,verifyAs:c=>`${c} 주민으로 인증하기`,checkAgain:'아닌가요? 다시 확인하기',
+  welcome:'반가워요, 이웃님',welcomeB:c=>`${c} 주민 인증이 끝났어요. 이름 옆에 이 배지가 보여요.`,done:c=>[`${c}에 글과 댓글 쓰기`,'내 언어로 쓰면 이웃은 자기 언어로 읽어요.'],firstPost:'첫 글 쓰기',you:'나',
+  myT:'My',neighbor:'이웃',notVer:'동네 인증 전',verifyAgain:'다시 인증하기',lang:'언어',homeAddr:'집 주소',locSet:'위치 설정',
+  lifeT:'생활정보',jobsT:c=>`${c} 일자리`,jobsSub:'오퍼센트 채용공고',myVisa:v=>`내 비자: ${v} · 지원할 수 있는 공고만 보여요`,setVisa:'비자를 고르면 지원할 수 있는 공고만 보여드려요',change:'바꾸기',choose:'고르기',neverPay:'일자리를 얻으려고 돈을 내지 마세요. 일자리나 비자를 대가로 수수료를 요구하면 불법일 수 있어요.',getHelp:'도움 받기',applyNote:'지원하면 오퍼센트 공고 화면이 열려요',
+  searchT:'검색',noRes:'결과가 없어요',secMenu:'생활정보',secPosts:'커뮤니티',secJobs:'일자리'},
+ zh:{tabs:['首页','社区','招聘','生活信息','我的'],greet:['早上好','下午好','晚上好'],need:'今天需要什么？',search:'搜索垃圾分类、招聘、帖子',
+  tonight:'今晚',putOut:(l,h)=>`${h}后放出${l}`,noPick:'今晚不收垃圾',quick:['垃圾分类','公交','医院','咨询窗口'],
+  jobsIn:c=>`${c}招聘`,seeAll:'查看全部',commIn:c=>`${c}社区`,commT:'社区',commSub:c=>`${c}的每个人，用你的语言交流。`,shownIn:l=>`其他语言的帖子会以${l}显示。`,
+  latest:'最新',popular:'热门',resident:'居民',residentOf:c=>`${c}居民`,trFrom:l=>`译自${l}`,autoTr:l=>`自动译自${l}`,showOrig:'查看原文',showTr:'查看译文',
+  offAtt:'附官方信息',offT:'官方信息',offB:'签证和居留规定经常变化。这里的回答来自其他居民，不是政府部门。请务必查看官方信息。',hiKorea:'Hi Korea',call:'拨打 1345',
+  helpful:'有帮助',comments:'评论',cmtPh:'用任何语言写评论',verifyCmt:'验证所在地区后即可评论',commTitle:c=>`${c}社区`,nickPw:'昵称 · 密码（以后修改或删除时需要）',
+  newPost:'新帖子',post:'发布',postingTo:c=>`发布到${c}`,postingSub:c=>`用任何语言写，${c}的每个人都会用自己的语言阅读。`,titlePh:'标题',bodyPh:'想和邻居分享什么？',
+  moneyT:'涉及金钱的帖子请小心',moneyB:'汇款相关的帖子常被用于诈骗。请只使用正规登记的汇款服务，不要给在这里认识的人汇钱。',noContact:'不能发布电话号码、聊天软件ID和账号。这样可以防止垃圾信息。',writingIn:l=>`正在用${l}写`,rulesT:'社区规则',
+  repT:'举报此帖',repTc:'举报此评论',repSub:'作者不会知道是谁举报的。',reason:'举报理由',reasons:[['scam','诈骗','索要钱财、虚假工作或房子'],['broker','非法签证或工作中介','收费办理签证或介绍工作'],['spam','垃圾信息或广告','重复发帖、推广'],['hate','仇恨或骚扰','攻击某人或某个群体'],['danger','危险的错误信息','可能造成法律或健康问题'],['other','其他','简单写几句']],otherPh:'简单写几句（可选）',block:n=>`同时屏蔽 ${n}`,blockSub:'你将看不到此人的帖子和评论。',sendRep:'提交举报',cancel:'取消',blocked:'已屏蔽，你将看不到此人的帖子。',
+  gateT:c=>`只有${c}居民可以发帖`,gateB:c=>`任何人都可以阅读。要发帖和评论，请证明你住在${c}。大约只需10秒。`,gateP:['真正的邻居，更少的骗子','绝不保存你的精确位置'],verifyBtn:'验证我的地区',keepReading:'继续阅读',
+  vT:'验证你的地区',vB:'我们只确认一次你现在所在的城市。之后你就可以带着居民标志发帖和评论。',howT:'我们如何使用你的位置',how:['只在你点击下方按钮时使用一次。','只保存城市名称，绝不保存精确位置。','搬家了？随时可以在“我的”里重新验证。'],agree:'我同意位置服务条款',req:'（必选）',checkLoc:'确认我的位置',locating:'正在确认位置…',locFail:'无法获取位置。请允许浏览器使用位置后重试。',outside:'你似乎不在韩国。只能在韩国境内验证。',
+  youIn:'你现在在',onlySaved:c=>`只保存“${c}”。地图上的位置会立即删除。`,verifyAs:c=>`验证为${c}居民`,checkAgain:'不对？重新确认',
+  welcome:'欢迎你，邻居',welcomeB:c=>`你已通过${c}居民验证。这个标志会显示在你的名字旁边。`,done:c=>[`在${c}发帖和评论`,'用你的语言写，别人用他们的语言读。'],firstPost:'写第一篇帖子',you:'我',
+  myT:'我的',neighbor:'邻居',notVer:'尚未验证地区',verifyAgain:'重新验证',lang:'语言',homeAddr:'家庭住址',locSet:'位置设置',
+  lifeT:'生活信息',jobsT:c=>`${c}招聘`,jobsSub:'招聘信息来自 Opercent。',myVisa:v=>`我的签证：${v} · 只显示可以申请的职位`,setVisa:'选择签证，只看可以申请的职位',change:'更改',choose:'选择',neverPay:'找工作不要付钱。以工作或签证为名收费的人可能违法。',getHelp:'寻求帮助',applyNote:'申请时会打开 Opercent 的职位页面',
+  searchT:'搜索',noRes:'没有结果',secMenu:'生活信息',secPosts:'社区',secJobs:'招聘'},
+ ru:{tabs:['Главная','Сообщество','Работа','Справка','Моё'],greet:['Доброе утро','Добрый день','Добрый вечер'],need:'Что вам нужно сегодня?',search:'Поиск: мусор, работа, записи',
+  tonight:'Сегодня вечером',putOut:(l,h)=>`Вынести ${l} после ${h}`,noPick:'Сегодня вечером не вывозят',quick:['Сортировка','Автобус','Больницы','Помощь'],
+  jobsIn:c=>`Работа: ${c}`,seeAll:'Все',commIn:c=>`Сообщество: ${c}`,commT:'Сообщество',commSub:c=>`Все жители: ${c} — на вашем языке.`,shownIn:l=>`Записи на других языках показаны на языке: ${l}.`,
+  latest:'Новые',popular:'Популярные',resident:'Житель',residentOf:c=>`Житель: ${c}`,trFrom:l=>`Перевод с языка: ${l}`,autoTr:l=>`Автоперевод с языка: ${l}`,showOrig:'Оригинал',showTr:'Перевод',
+  offAtt:'Есть официальная информация',offT:'Официальная информация',offB:'Правила о визах и пребывании часто меняются. Ответы здесь пишут жители, а не чиновники. Проверьте официальные источники.',hiKorea:'Hi Korea',call:'Звонок 1345',
+  helpful:'Полезно',comments:'Комментарии',cmtPh:'Комментарий на любом языке',verifyCmt:'Подтвердите район, чтобы комментировать',commTitle:c=>`Сообщество: ${c}`,nickPw:'Ник · пароль (чтобы потом изменить или удалить)',
+  newPost:'Новая запись',post:'Опубликовать',postingTo:c=>`Публикация: ${c}`,postingSub:c=>`Пишите на любом языке. Жители (${c}) прочитают на своём.`,titlePh:'Заголовок',bodyPh:'Чем хотите поделиться?',
+  moneyT:'Осторожно с записями о деньгах',moneyB:'Записи о переводах денег часто используют мошенники. Пользуйтесь только официальными сервисами переводов и не отправляйте деньги людям отсюда.',noContact:'Нельзя публиковать номера телефонов, ID мессенджеров и номера счетов. Так мы защищаемся от спама.',writingIn:l=>`Пишете на языке: ${l}`,rulesT:'Правила сообщества',
+  repT:'Пожаловаться на запись',repTc:'Пожаловаться на комментарий',repSub:'Автор не узнает, кто пожаловался.',reason:'Причина',reasons:[['scam','Мошенничество','Просят деньги, фальшивая работа или жильё'],['broker','Незаконный посредник по визам и работе','Предлагают визу или работу за плату'],['spam','Спам или реклама','Повторы, продвижение'],['hate','Ненависть или травля','Нападки на человека или группу'],['danger','Опасная ложная информация','Может привести к проблемам с законом или здоровьем'],['other','Другое','Пара слов']],otherPh:'Пара слов (необязательно)',block:n=>`Заблокировать ${n}`,blockSub:'Вы не будете видеть их записи и комментарии.',sendRep:'Отправить жалобу',cancel:'Отмена',blocked:'Заблокировано. Вы не увидите их записи.',
+  gateT:c=>`Писать могут только жители (${c})`,gateB:c=>`Читать могут все. Чтобы писать записи и комментарии, подтвердите, что живёте здесь (${c}). Это займёт около 10 секунд.`,gateP:['Настоящие соседи, меньше мошенников','Точное местоположение не сохраняется'],verifyBtn:'Подтвердить район',keepReading:'Продолжить чтение',
+  vT:'Подтверждение района',vB:'Мы один раз проверяем, в каком вы сейчас городе. После этого можно писать с отметкой жителя.',howT:'Как мы используем местоположение',how:['Только один раз, когда вы нажмёте кнопку ниже.','Сохраняем только название города, никогда точное место.','Переехали? Подтвердите заново в разделе «Моё».'],agree:'Я согласен(на) с Условиями сервиса местоположения',req:'(обязательно)',checkLoc:'Проверить моё место',locating:'Проверяем местоположение…',locFail:'Не удалось определить местоположение. Разрешите доступ к геопозиции и попробуйте снова.',outside:'Похоже, вы не в Корее. Подтверждение работает только в Корее.',
+  youIn:'Вы находитесь',onlySaved:c=>`Сохраним только «${c}». Место на карте сразу удалится.`,verifyAs:c=>`Подтвердить: житель (${c})`,checkAgain:'Неверно? Проверить снова',
+  welcome:'Добро пожаловать, сосед',welcomeB:c=>`Вы подтверждены как житель (${c}). Отметка видна рядом с вашим именем.`,done:c=>[`Пишите записи и комментарии (${c})`,'Пишите на своём языке — соседи прочитают на своём.'],firstPost:'Написать первую запись',you:'Вы',
+  myT:'Моё',neighbor:'Сосед',notVer:'Район не подтверждён',verifyAgain:'Подтвердить заново',lang:'Язык',homeAddr:'Домашний адрес',locSet:'Настройки местоположения',
+  lifeT:'Справка',jobsT:c=>`Работа: ${c}`,jobsSub:'Вакансии от Opercent.',myVisa:v=>`Моя виза: ${v} · показаны доступные вакансии`,setVisa:'Выберите визу, чтобы видеть доступные вакансии',change:'Изменить',choose:'Выбрать',neverPay:'Никогда не платите за трудоустройство. Требовать плату за работу или визу может быть незаконно.',getHelp:'Помощь',applyNote:'Отклик откроет страницу вакансии на Opercent',
+  searchT:'Поиск',noRes:'Ничего не найдено',secMenu:'Справка',secPosts:'Сообщество',secJobs:'Работа'},
+ uz:{tabs:[`Bosh sahifa`,`Jamoa`,`Ish`,`Ma’lumot`,`Men`],greet:[`Xayrli tong`,`Xayrli kun`,`Xayrli kech`],need:`Bugun nima kerak?`,search:`Chiqindi, ish, postlarni qidirish`,
+  tonight:`Bugun kechqurun`,putOut:(l,h)=>`${h} dan keyin ${l} chiqaring`,noPick:`Bugun kechqurun olib ketilmaydi`,quick:[`Saralash`,`Avtobus`,`Shifoxona`,`Yordam`],
+  jobsIn:c=>`${c}dagi ishlar`,seeAll:`Hammasi`,commIn:c=>`${c} jamoasi`,commT:`Jamoa`,commSub:c=>`${c}dagi hamma — sizning tilingizda.`,shownIn:l=>`Boshqa tildagi postlar ${l} tilida ko‘rsatiladi.`,
+  latest:`Yangi`,popular:`Mashhur`,resident:`Aholi`,residentOf:c=>`${c} aholisi`,trFrom:l=>`${l} tilidan tarjima`,autoTr:l=>`${l} tilidan avtomatik tarjima`,showOrig:`Asl matn`,showTr:`Tarjima`,
+  offAtt:`Rasmiy ma’lumot ilova qilingan`,offT:`Rasmiy ma’lumot`,offB:`Viza va yashash qoidalari tez-tez o‘zgaradi. Bu yerdagi javoblar amaldorlardan emas, boshqa aholidan. Rasmiy manbalarni tekshiring.`,hiKorea:`Hi Korea`,call:`1345 ga qo‘ng‘iroq`,
+  helpful:`Foydali`,comments:`Izohlar`,cmtPh:`Istalgan tilda izoh yozing`,verifyCmt:`Izoh yozish uchun mahallangizni tasdiqlang`,commTitle:c=>`${c} jamoasi`,nickPw:`Taxallus · parol (keyin tahrirlash yoki o‘chirish uchun)`,
+  newPost:`Yangi post`,post:`Joylash`,postingTo:c=>`${c}ga joylash`,postingSub:c=>`Istalgan tilda yozing. ${c}dagi hamma o‘z tilida o‘qiydi.`,titlePh:`Sarlavha`,bodyPh:`Nima bilan bo‘lishmoqchisiz?`,
+  moneyT:`Pul haqidagi postlarda ehtiyot bo‘ling`,moneyB:`Pul o‘tkazish haqidagi postlar ko‘pincha firibgarlikda ishlatiladi. Faqat ro‘yxatdan o‘tgan xizmatlardan foydalaning va bu yerda tanishgan odamga pul yubormang.`,noContact:`Telefon raqami, messenjer ID va hisob raqamini yozib bo‘lmaydi. Bu jamoani spamdan himoya qiladi.`,writingIn:l=>`${l} tilida yozmoqdasiz`,rulesT:`Jamoa qoidalari`,
+  repT:`Bu postdan shikoyat`,repTc:`Bu izohdan shikoyat`,repSub:`Muallif kim shikoyat qilganini bilmaydi.`,reason:`Sabab`,reasons:[['scam',`Firibgarlik`,`Pul so‘rash, soxta ish yoki uy`],['broker',`Noqonuniy viza yoki ish vositachisi`,`Pulga viza yoki ish taklif qiladi`],['spam',`Spam yoki reklama`,`Takroriy postlar, reklama`],['hate',`Nafrat yoki tazyiq`,`Odam yoki guruhga hujum`],['danger',`Xavfli noto‘g‘ri ma’lumot`,`Huquqiy yoki sog‘liq muammosiga olib kelishi mumkin`],['other',`Boshqa`,`Bir necha so‘z yozing`]],otherPh:`Bir necha so‘z (ixtiyoriy)`,block:n=>`${n}ni ham bloklash`,blockSub:`Uning postlari va izohlari ko‘rinmaydi.`,sendRep:`Shikoyat yuborish`,cancel:`Bekor qilish`,blocked:`Bloklandi. Uning postlari ko‘rinmaydi.`,
+  gateT:c=>`Faqat ${c} aholisi yoza oladi`,gateB:c=>`O‘qish hamma uchun ochiq. Post va izoh yozish uchun ${c}da yashashingizni tasdiqlang. Taxminan 10 soniya.`,gateP:[`Haqiqiy qo‘shnilar, kamroq firibgar`,`Aniq joylashuvingiz hech qachon saqlanmaydi`],verifyBtn:`Mahallamni tasdiqlash`,keepReading:`O‘qishda davom etish`,
+  vT:`Mahallangizni tasdiqlang`,vB:`Hozir qaysi shaharda ekaningizni bir marta tekshiramiz. Keyin aholi belgisi bilan post va izoh yoza olasiz.`,howT:`Joylashuvdan qanday foydalanamiz`,how:[`Faqat bir marta, quyidagi tugmani bosganingizda.`,`Faqat shahar nomini saqlaymiz, aniq joyni hech qachon.`,`Ko‘chdingizmi? «Men» bo‘limida istalgan vaqt qayta tasdiqlang.`],agree:`Joylashuv xizmati shartlariga roziman`,req:`(majburiy)`,checkLoc:`Joylashuvimni tekshirish`,locating:`Joylashuv tekshirilmoqda…`,locFail:`Joylashuvni aniqlab bo‘lmadi. Brauzerga joylashuvga ruxsat bering va qayta urinib ko‘ring.`,outside:`Koreyadan tashqaridasiz shekilli. Tasdiqlash faqat Koreyada ishlaydi.`,
+  youIn:`Siz turgan joy`,onlySaved:c=>`Faqat «${c}» saqlanadi. Xaritadagi joylashuv darhol o‘chiriladi.`,verifyAs:c=>`${c} aholisi sifatida tasdiqlash`,checkAgain:`Noto‘g‘rimi? Qayta tekshirish`,
+  welcome:`Xush kelibsiz, qo‘shni`,welcomeB:c=>`Siz ${c} aholisi sifatida tasdiqlandingiz. Bu belgi ismingiz yonida ko‘rinadi.`,done:c=>[`${c}da post va izoh yozing`,`O‘z tilingizda yozing, boshqalar o‘z tilida o‘qiydi.`],firstPost:`Birinchi postni yozish`,you:`Siz`,
+  myT:`Men`,neighbor:`Qo‘shni`,notVer:`Mahalla tasdiqlanmagan`,verifyAgain:`Qayta tasdiqlash`,lang:`Til`,homeAddr:`Uy manzili`,locSet:`Joylashuv sozlamalari`,
+  lifeT:`Hayotiy ma’lumot`,jobsT:c=>`${c}dagi ishlar`,jobsSub:`Ish e’lonlari Opercent’dan.`,myVisa:v=>`Vizam: ${v} · ariza bera oladigan ishlar ko‘rsatilmoqda`,setVisa:`Ariza bera oladigan ishlarni ko‘rish uchun vizangizni tanlang`,change:`O‘zgartirish`,choose:`Tanlash`,neverPay:`Ish uchun hech qachon pul to‘lamang. Ish yoki viza uchun haq so‘rash qonunbuzarlik bo‘lishi mumkin.`,getHelp:`Yordam olish`,applyNote:`Ariza berish Opercent’dagi e’lon sahifasini ochadi`,
+  searchT:`Qidiruv`,noRes:`Hech narsa topilmadi`,secMenu:`Hayotiy ma’lumot`,secPosts:`Jamoa`,secJobs:`Ish`},
+ mn:{tabs:['Нүүр','Олон нийт','Ажил','Мэдээлэл','Миний'],greet:['Өглөөний мэнд','Өдрийн мэнд','Оройн мэнд'],need:'Өнөөдөр юу хэрэгтэй вэ?',search:'Хог ангилал, ажил, пост хайх',
+  tonight:'Өнөө орой',putOut:(l,h)=>`${h}-аас хойш ${l} гаргах`,noPick:'Өнөө орой хог ачихгүй',quick:['Хог ангилал','Автобус','Эмнэлэг','Тусламж'],
+  jobsIn:c=>`${c} дахь ажил`,seeAll:'Бүгдийг харах',commIn:c=>`${c} олон нийт`,commT:'Олон нийт',commSub:c=>`${c}-ийн бүх хүн, таны хэлээр.`,shownIn:l=>`Өөр хэлээр бичсэн постыг ${l} хэлээр харуулна.`,
+  latest:'Шинэ',popular:'Эрэлттэй',resident:'Оршин суугч',residentOf:c=>`${c}-ийн оршин суугч`,trFrom:l=>`${l} хэлнээс орчуулсан`,autoTr:l=>`${l} хэлнээс автоматаар орчуулсан`,showOrig:'Эх хувь',showTr:'Орчуулга',
+  offAtt:'Албан ёсны мэдээлэл хавсаргасан',offT:'Албан ёсны мэдээлэл',offB:'Виз, оршин суух журам байнга өөрчлөгддөг. Энд байгаа хариулт албан тушаалтнаас биш, бусад оршин суугчаас ирсэн. Албан ёсны эх сурвалжийг шалгаарай.',hiKorea:'Hi Korea',call:'1345 руу залгах',
+  helpful:'Хэрэгтэй',comments:'Сэтгэгдэл',cmtPh:'Ямар ч хэлээр сэтгэгдэл бичих',verifyCmt:'Сэтгэгдэл бичихийн тулд хороогоо баталгаажуулна уу',commTitle:c=>`${c} олон нийт`,nickPw:'Хоч нэр · нууц үг (дараа засах, устгахад)',
+  newPost:'Шинэ пост',post:'Нийтлэх',postingTo:c=>`${c}-д нийтлэх`,postingSub:c=>`Ямар ч хэлээр бичээрэй. ${c}-ийн хүн бүр өөрийн хэлээр уншина.`,titlePh:'Гарчиг',bodyPh:'Юу хуваалцмаар байна?',
+  moneyT:'Мөнгөний пост дээр болгоомжтой',moneyB:'Мөнгө шилжүүлэх тухай постыг луйварчид их ашигладаг. Зөвхөн бүртгэлтэй шилжүүлгийн үйлчилгээ ашиглаж, эндээс танилцсан хүнд мөнгө бүү илгээ.',noContact:'Утасны дугаар, мессенжерийн ID, дансны дугаар бичиж болохгүй. Энэ нь олон нийтийг спамаас хамгаална.',writingIn:l=>`${l} хэлээр бичиж байна`,rulesT:'Олон нийтийн дүрэм',
+  repT:'Энэ постыг мэдээлэх',repTc:'Энэ сэтгэгдлийг мэдээлэх',repSub:'Хэн мэдээлснийг зохиогч мэдэхгүй.',reason:'Шалтгаан',reasons:[['scam','Луйвар','Мөнгө нэхэх, хуурамч ажил, байр'],['broker','Хууль бус виз, ажлын зуучлал','Төлбөртэйгөөр виз, ажил санал болгох'],['spam','Спам, зар','Давтан пост, сурталчилгаа'],['hate','Үзэн ядалт, дарамт','Хүн эсвэл бүлэг рүү дайрах'],['danger','Аюултай буруу мэдээлэл','Хууль, эрүүл мэндийн асуудал үүсгэж болзошгүй'],['other','Бусад','Хэдэн үгээр бичнэ үү']],otherPh:'Хэдэн үг (заавал биш)',block:n=>`${n}-г бас хаах`,blockSub:'Түүний пост, сэтгэгдэл харагдахгүй.',sendRep:'Мэдээлэл илгээх',cancel:'Болих',blocked:'Хаалаа. Түүний пост харагдахгүй.',
+  gateT:c=>`Зөвхөн ${c}-ийн оршин суугч бичнэ`,gateB:c=>`Унших нь бүх хүнд нээлттэй. Пост, сэтгэгдэл бичихийн тулд ${c}-д амьдардгаа баталгаажуулна уу. 10 орчим секунд.`,gateP:['Жинхэнэ хөршүүд, цөөн луйварчин','Таны яг байршлыг хэзээ ч хадгалахгүй'],verifyBtn:'Хороогоо баталгаажуулах',keepReading:'Үргэлжлүүлэн унших',
+  vT:'Хороогоо баталгаажуулах',vB:'Та одоо аль хотод байгааг нэг удаа шалгана. Үүний дараа оршин суугчийн тэмдэгтэйгээр пост, сэтгэгдэл бичнэ.',howT:'Байршлыг хэрхэн ашиглах вэ',how:['Доорх товчийг дарахад зөвхөн нэг удаа.','Зөвхөн хотын нэрийг хадгална, яг байршлыг хэзээ ч үгүй.','Нүүсэн үү? «Миний» хэсэгт хүссэн үедээ дахин баталгаажуул.'],agree:'Байршлын үйлчилгээний нөхцөлийг зөвшөөрч байна',req:'(заавал)',checkLoc:'Байршлаа шалгах',locating:'Байршлыг шалгаж байна…',locFail:'Байршлыг авч чадсангүй. Хөтөчид байршил зөвшөөрөөд дахин оролдоно уу.',outside:'Та Солонгосоос гадна байгаа бололтой. Баталгаажуулалт зөвхөн Солонгост ажиллана.',
+  youIn:'Таны байгаа газар',onlySaved:c=>`Зөвхөн «${c}» хадгалагдана. Газрын зураг дээрх байршил шууд устна.`,verifyAs:c=>`${c}-ийн оршин суугчаар баталгаажуулах`,checkAgain:'Буруу юу? Дахин шалгах',
+  welcome:'Тавтай морил, хөрш',welcomeB:c=>`Та ${c}-ийн оршин суугчаар баталгаажлаа. Энэ тэмдэг нэрийн хажууд харагдана.`,done:c=>[`${c}-д пост, сэтгэгдэл бичих`,'Өөрийн хэлээр бичвэл бусад өөрсдийн хэлээр уншина.'],firstPost:'Анхны постоо бичих',you:'Та',
+  myT:'Миний',neighbor:'Хөрш',notVer:'Хороо баталгаажаагүй',verifyAgain:'Дахин баталгаажуулах',lang:'Хэл',homeAddr:'Гэрийн хаяг',locSet:'Байршлын тохиргоо',
+  lifeT:'Амьдралын мэдээлэл',jobsT:c=>`${c} дахь ажил`,jobsSub:'Ажлын зар Opercent-ээс.',myVisa:v=>`Миний виз: ${v} · өргөдөл гаргах боломжтой ажлыг харуулж байна`,setVisa:'Өргөдөл гаргах боломжтой ажлыг харахын тулд визээ сонгоно уу',change:'Солих',choose:'Сонгох',neverPay:'Ажилд орохын тулд хэзээ ч мөнгө бүү төлөөрэй. Ажил, визний төлөө хураамж нэхэх нь хууль бус байж болно.',getHelp:'Тусламж авах',applyNote:'Өргөдөл гаргахад Opercent дээрх зарын хуудас нээгдэнэ',
+  searchT:'Хайлт',noRes:'Илэрц алга',secMenu:'Амьдралын мэдээлэл',secPosts:'Олон нийт',secJobs:'Ажил'},
+};
+const UT=()=>U2T[st.lang]||U2T.en;
+
+
+/* ---------- 2026-11 화면 개편: 하단 탭(홈 · 커뮤니티 · 일자리 · 생활정보 · My) ----------
+   화면 기획서(운영자 검수 화면 제외)의 구성·기능을 기존 디자인(세리프 제목 · 흰 시트 · 진한 초록/빨강 포인트) 그대로 구현.
+   동네 인증: GPS 로 한 번 시를 확인해 시 이름만 기기에 저장(정확한 위치는 저장하지 않음). 서버 쪽 주민 확인은 아직 없음 → 서버 작업 필요 */
+Object.assign(P,{
+ users:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17.5 14.6c1.6.6 2.7 2 3 4.4"/>',
+ user:'<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.6 3.8-5.6 7.5-5.6s6.7 2 7.5 5.6"/>',
+ list:'<path d="M5 7h14M5 12h14M5 17h10"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ flag:'<path d="M6 21V4M6 4h11l-2 4 2 4H6"/>',
+ send:'<path d="M5 12l14-7-5 15-2.5-6.2L5 12z"/>',
+ headset:'<path d="M5 14v-2a7 7 0 0 1 14 0v2"/><rect x="4" y="13" width="4" height="6" rx="1.6"/><rect x="16" y="13" width="4" height="6" rx="1.6"/>',
+ chevD:'<path d="M7 10l5 5 5-5"/>',chevR:'<path d="M10 6l6 6-6 6"/>',
+ target:'<circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+ idcard:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.4 1.6-2.2 3-2.2s2.5.8 3 2.2M14.5 10h3.5M14.5 13.5h3.5"/>',
+ badge:'<path d="M12 3l7 3v5c0 4.6-3 8-7 10-4-2-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>'});
+
+/* 동네 인증 상태 (기기 안) — {key:'경기도 안산시', at:ISO} */
+const VKEY='al_verified';
+const vGet=()=>{try{const v=JSON.parse(localStorage.getItem(VKEY)||'null');return v&&v.key?v:null}catch(e){return null}};
+const vSet=v=>{try{v?localStorage.setItem(VKEY,JSON.stringify(v)):localStorage.removeItem(VKEY)}catch(e){}};
+const vCity=key=>{const r=regionOf(String(key||'')+' ');return isKo()?r.koFull||r.ko:(r[st.lang]||r.en);};
+st.v={pending:null,busy:false,agree:false,err:''};
+/* 차단한 사람 (기기 안): 닉네임 + IP 앞자리 */
+const bkList=()=>{try{return JSON.parse(localStorage.getItem('al_bd_block')||'[]')}catch(e){return []}};
+const bkHas=x=>bkList().includes(`${x.nick}|${x.ip}`);
+const bkAdd=x=>{const l=bkList();const k=`${x.nick}|${x.ip}`;if(!l.includes(k)){l.push(k);try{localStorage.setItem('al_bd_block',JSON.stringify(l.slice(-200)))}catch(e){}}};
+
+SCR.home0=SCR.home;
+/* 하단 탭 */
+const TABS=[['home','home'],['board','users'],['jobs','work'],['life','list'],['my','user']];
+const tabbar=act=>{const u=UT();return `<nav class="tabbar" aria-label="Menu">${TABS.map(([k,i],n)=>k==='jobs'&&!jobsOn()?'':k==='board'&&!boardOn()?'':`<button data-u="tab:${k}" ${k===act?'aria-current="page"':''}>${ic(i,22,k===act?'#22393A':'#8A908E',k===act?2:1.6)}<span>${u.tabs[n]}</span><i></i></button>`).join('')}</nav>`;};
+function goTab(k){st.stack=k==='home'?['home']:['home',k];render();}
+/* 탭 첫 화면의 위쪽 줄: 왼쪽은 언어(예전 홈과 같음), 오른쪽은 화면마다 */
+const tnav=(right='')=>nav(T().menu,{menu:true,right});
+const hour=()=>new Date().getHours();
+const greetNow=()=>{const g=UT().greet,h=hour();return h<12?g[0]:h<18?g[1]:g[2];};
+const flagFill=(c,s)=>flag(c in FL?c:'en',s).replace('<svg','<svg preserveAspectRatio="xMidYMid slice"');
+const avatar=(x,s=40)=>`<span class="u2-av" style="width:${s}px;height:${s}px">${flagFill(x&&x.country,s)}</span>`;
+const resBadge=(x,full)=>x&&x.resident?`<span class="u2-res">${ic('badge',12,'#22393A',2)}${full?esc(UT().residentOf(vCity(x.region||st.bd.region))):UT().resident}</span>`:'';
+const seeAllH2=(title,tab)=>`<div class="h2"><span>${esc(title)}</span><span class="ln"></span><button class="u2-more" data-u="tab:${tab}">${UT().seeAll}${ic('arrow',12,'#6E7472')}</button></div>`;
+/* 비자·체류 이야기면 공식 안내(하이코리아·1345)를 붙임 */
+const OFF_RE=/비자|체류|외국인등록|출입국|하이코리아|\bvisa\b|residence card|\bARC\b|immigration|\b[A-HD]-\d{1,2}\b|thị thực|cư trú|thẻ cư trú|签证|居留|外国人登录|виз[аыу]|вид на жительство|ВНЖ|миграц|viza|yashash guvohnoma|migratsiya|оршин суух|визний/i;
+const offNeed=p=>OFF_RE.test(`${p.title||''} ${p.body||''} ${p.tr&&p.tr.title||''} ${p.tr&&p.tr.body||''}`);
+const MONEY_RE=/송금|환전|환치기|money|remit|transfer|chuyển tiền|đổi tiền|汇款|换钱|перевод денег|обмен валют|pul o‘tkaz|pul o'tkaz|мөнгө шилжүүл|валют солил/i;
+
+/* ===== 홈 ===== */
+function homeTonight(){if(!wasteOn())return '';const t=T(),u=UT();let txt=u.noPick;
+ try{const R=rules(),s=sched(new Date().getDay());const l=[s.g&&t.genL,s.f&&t.foodL,s.r&&t.recL].filter(Boolean);if(l.length&&R.from)txt=u.putOut(l.join(', '),fmtTime(new Date(`2000-01-01T${R.from}:00`)));}catch(e){}
+ return `<button class="choice rec" data-go="w1">${dotI('trash','var(--accent)','#fff',40)}<span class="col grow" style="gap:2px;min-width:0"><span class="eyebrow" style="font-size:13px">${u.tonight}${st.addr&&st.addr.dong?` · ${esc(st.addr.dong)}`:''}</span><span class="b" style="line-height:1.4">${esc(txt)}</span></span>${ic('arrow',16,'#6E7472')}</button>`;}
+function homeQuick(){const u=UT();const it=[['w1','trash',wasteOn()],['b1','bus',busOn()],['hosp','med',true],['offices','headset',!!RD().offices]];
+ return `<div class="u2-quick">${it.map(([g,i,on],n)=>`<button class="u2-q" ${on?`data-go="${g}"`:'disabled aria-disabled="true"'}>${dotI(i,'#2F3B3A','#fff',36)}<span>${u.quick[n]}</span></button>`).join('')}</div>`;}
+const jobMini=p=>{const pay=jPay(p);return `<button class="jb u2-jm" data-job="${esc(p.id)}"><span class="jb-top">${JSRC}</span><span class="jb-t u2-clamp">${esc(p.title)}</span><span class="jb-co u2-one">${esc([p.companyName,p.employmentType&&p.employmentType.label].filter(Boolean).join(' · '))}</span>${pay?`<span class="jb-pay">${esc(pay)}</span>`:''}<span class="jb-meta u2-one">${esc(JT().visa)} ${esc(jVisas(p,3))}</span></button>`;};
+function homeJobs(){if(!jobsOn())return '';const u=UT(),J=st.jobs;let body;
+ if(!J.data)body=J.err?`<span class="small muted">${JT().err}</span>`:'<div class="jb u2-jm mskel"></div><div class="jb u2-jm mskel"></div>';
+ else{const near=jNearFn();let l=jShown(J.data.items).filter(p=>near(p));if(!l.length)l=jShown(J.data.items);body=l.slice(0,6).map(jobMini).join('')||`<span class="small muted">${JT().empty}</span>`;}
+ return `<section id="u2jobs" class="col" style="gap:12px">${seeAllH2(u.jobsIn(RNAME()),'jobs')}<div class="u2-hs">${body}</div></section>`;}
+const postRow=p=>`<button class="bd-item" data-bpost="${p.id}"><span class="bd-t">${esc(bdShow(p,'title'))}</span><span class="bd-meta"><span class="bd-who"><span class="bd-fl">${flagFill(p.country,16)}</span>${esc(p.nick)}</span>${p.tr?`<span>${esc(UT().trFrom(LANG_NATIVE[p.lang]||''))}</span>`:''}<span>${ic('chat',12,'#6E7472')} ${p.comments||0}</span></span></button>`;
+function homeComm(){if(!boardOn()||!hasApi())return '';const u=UT(),b=st.bd;const list=(b.list||[]).filter(p=>!bkHas(p)).slice(0,3);
+ return `<section id="u2comm" class="col" style="gap:10px">${seeAllH2(u.commIn(vCity(b.region||RG().key)),'board')}${b.list?list.length?list.map(postRow).join(''):`<span class="small muted">${BTT().empty}</span>`:'<div class="mskel"></div>'}</section>`;}
+SCR.home=()=>{const u=UT(),t=T();
+ return `<div class="scr has-tab ${isKo()?'ko':''}">${tnav(`${langPill()}<button class="ibtn" data-go="news" aria-label="${esc(t.items[4])}" style="margin-left:6px">${ic('bell',20)}</button>`)}
+ ${ttl(u.need,`<span>${esc(brand())}</span><span>·</span><span>${fmtDay(new Date())}</span>`,{eye:`${greetNow()}${bdPref('nick')?`, ${esc(bdPref('nick'))}`:''}`,pin:true})}
+ <div class="sheet"><button class="u2-search" data-go="search">${ic('search',18,'#6E7472')}<span>${u.search}</span></button>
+ ${homeTonight()}${topBanner()}${homeQuick()}${homeJobs()}${adSlot()}${homeComm()}${installCard()}
+ <button class="row tiny muted" data-go="priv" style="gap:6px;align-self:flex-start;padding:4px 0">${ic('lock',13,'#6E7472')}<span style="text-decoration:underline">${PT().row}</span></button>
+ </div></div>${tabbar('home')}`;};
+function homeFill(){if(cur()!=='home')return;const a=document.getElementById('u2jobs');if(a)a.outerHTML=homeJobs();const b=document.getElementById('u2comm');if(b)b.outerHTML=homeComm();tagFx(app);}
+
+/* ===== 생활정보 = 예전 홈 메뉴 그대로 (제목만 바꿈) ===== */
+const _homeOld=SCR.home0;
+SCR.life=()=>{const t=T(),u=UT();return _homeOld().replace('<div class="scr ','<div class="scr has-tab ').replace(`>${t.homeT}</h1>`,`>${u.lifeT}</h1>`)+tabbar('life');};
+
+/* ===== My ===== */
+SCR.my=()=>{const u=UT(),v=vGet(),t=T();const c=COUNTRIES.find(x=>x.lang===st.lang)||{};const nick=bdPref('nick');
+ const row=(attr,i,l,r='')=>`<button class="choice" ${attr}>${dotI(i,'#2F3B3A','#fff',32)}<span class="col grow" style="gap:2px;min-width:0"><span class="b">${l}</span>${r?`<span class="small muted u2-one">${r}</span>`:''}</span>${ic('arrow',16,'#6E7472')}</button>`;
+ return `<div class="scr has-tab ${isKo()?'ko':''}">${tnav(langPill())}${ttl(esc(nick||u.neighbor),v?`<span>${esc(u.residentOf(vCity(v.key)))}</span>`:`<span>${u.notVer}</span>`,{eye:u.myT,pin:!!v})}
+ <div class="sheet">
+  <div class="card row" style="gap:14px">${avatar({country:myCountry()},48)}<span class="col grow" style="gap:4px;min-width:0"><span class="serif" style="font-size:18px">${esc(nick||u.neighbor)}</span>${v?resBadge({resident:true,region:v.key},true):`<span class="small muted">${u.notVer}</span>`}</span></div>
+  <button class="btn ${v?'line':'dark'}" data-u="vstart">${ic('spot',18,v?'#22393A':'#fff',2)}${v?u.verifyAgain:u.verifyBtn}</button>
+  ${row('data-act="intro"','globe',u.lang,`${esc(t.lang)}`)}
+  ${row('data-act="loc"','home',u.homeAddr,addrLabel())}
+  ${row('data-go="priv"','lock',PT().row)}
+  ${installCard()}
+ </div></div>${tabbar('my')}`;};
+
+/* ===== 검색 ===== */
+st.q='';
+function searchRes(q){const u=UT(),t=T();q=q.trim().toLowerCase();if(!q)return '';const has=s=>String(s||'').toLowerCase().includes(q);
+ const to=['w1','b1','offices','hosp','news','surv','board','jobs'];const icons=['trash','bus','office','med','mega','survey','chat','work'];
+ const menu=t.items.map((x,i)=>({x,i,ko:S.ko.items[i]})).filter(o=>(has(o.x)||has(o.ko))&&!(o.i===5&&!SURVEY_ON)&&!(o.i===7&&!jobsOn()));
+ const posts=(st.bd.list||[]).filter(p=>!bkHas(p)&&(has(p.title)||has(p.body)||has(p.tr&&p.tr.title)||has(p.tr&&p.tr.body))).slice(0,8);
+ const jobs=st.jobs.data?jShown(st.jobs.data.items).filter(p=>has(p.title)||has(p.companyName)).slice(0,8):[];
+ if(!menu.length&&!posts.length&&!jobs.length)return `<p class="small muted">${u.noRes}</p>`;
+ const H=x=>`<div class="h2"><span>${x}</span><span class="ln"></span></div>`;
+ return (menu.length?`${H(u.secMenu)}<nav class="toc">${menu.map(o=>`<button data-go="${to[o.i]}">${dotI(icons[o.i],'#2F3B3A','#fff',28)}<span class="lab">${o.x}</span></button>`).join('')}</nav>`:'')
+  +(posts.length?`${H(u.secPosts)}${posts.map(postRow).join('')}`:'')
+  +(jobs.length?`${H(u.secJobs)}${jobs.map(p=>jCard(p)).join('')}`:'');}
+SCR.search=()=>{const u=UT();return `<div class="scr ${isKo()?'ko':''}">${nav(u.searchT)}
+ <div class="sheet" style="margin-top:18px"><label class="u2-search as-in">${ic('search',18,'#6E7472')}<input id="u2q" type="search" enterkeyhint="search" placeholder="${esc(u.search)}" value="${esc(st.q)}" autocomplete="off"></label>
+ <div class="col" id="u2res" style="gap:10px">${searchRes(st.q)}</div></div></div>`;};
+
+/* ===== 커뮤니티 목록 ===== */
+st.bd.sort='latest';st.bd.gate=false;st.bd.rep=null;
+const postCard=p=>{const u=UT();return `<button class="bd-item" data-bpost="${p.id}"><span class="bd-meta"><span class="bd-who"><span class="bd-fl">${flagFill(p.country,16)}</span><b style="color:var(--ink)">${esc(p.nick)}</b>${resBadge(p)}</span><span>${esc(ago(p.at))}</span></span>
+ <span class="bd-t">${esc(bdShow(p,'title'))}</span>${p.body?`<span class="bd-ex">${esc(bdShow(p,'body'))}</span>`:''}
+ ${p.tr||offNeed(p)?`<span class="u2-tags">${p.tr?`<span class="jchip">${ic('globe',11,'#6E7472')} ${esc(u.trFrom(LANG_NATIVE[p.lang]||''))}</span>`:''}${offNeed(p)?`<span class="jchip hot">${u.offAtt}</span>`:''}</span>`:''}
+ <span class="bd-meta"><span>${ic('chat',12,'#6E7472')} ${p.comments||0}</span>${p.helpful!=null?`<span>${ic('heart',12,'#6E7472')} ${p.helpful}</span>`:''}</span></button>`;};
+bdPaint=function(){const box=document.getElementById('bdlist');if(!box)return;const b=st.bd,t=BTT();
+ const sub=document.getElementById('bdsub');if(sub&&b.region)sub.textContent=UT().commSub(vCity(b.region));
+ if(b.err==='noapi'){box.innerHTML=`<p class="small muted">${t.noApi}</p>`;return;}
+ if(b.err){box.innerHTML=`<div class="col" style="gap:10px;align-items:flex-start"><span class="small muted">${t.err}</span><button class="btn line" data-act="bdretry">${t.retry}</button></div>`;return;}
+ if(!b.list){box.innerHTML='<div class="mskel"></div><div class="mskel"></div><div class="mskel"></div>';return;}
+ let l=b.list.filter(p=>!bkHas(p));if(b.sort==='popular')l=[...l].sort((x,y)=>((y.helpful||0)*2+(y.comments||0))-((x.helpful||0)*2+(x.comments||0))||y.id-x.id);
+ if(!l.length){box.innerHTML=`<div class="bd-empty">${dotI('chat','var(--bg)','#22393A',44)}<span class="small muted">${t.empty}</span></div>`;return;}
+ box.innerHTML=l.map(postCard).join('')+(b.more?`<button class="btn line" data-act="bdmore">${t.more}</button>`:'');tagFx(box);};
+/* 동네 인증을 했으면 인증한 시의 게시판, 아니면 예전처럼 지금 위치(GPS 동의 시) → 저장한 주소 */
+const _bdRegion=bdRegion;
+bdRegion=async function(){if(st.bd.region)return;const v=vGet();if(v){st.bd.region=v.key;st.bd.src='verified';return;}return _bdRegion();};
+const gateSheet=()=>{const u=UT(),c=vCity(st.bd.region||RG().key);return `<div class="sheetover" data-u="gatex"><div class="bs" role="dialog" aria-modal="true"><span class="grab"></span>
+ <span class="eyebrow">${UT().verifyBtn}</span><span class="h1 ${isKo()?'ko':''}" style="font-size:26px">${esc(u.gateT(c))}</span><span class="small muted" style="line-height:1.6">${esc(u.gateB(c))}</span>
+ <div class="card col" style="gap:8px">${u.gateP.map(x=>`<span class="row small" style="gap:8px">${ic('check',16,'#22393A',2.2)}${x}</span>`).join('')}</div>
+ <button class="btn dark" data-u="vstart">${ic('spot',18,'#fff',2)}${u.verifyBtn}</button><button class="btn line" data-u="gatex">${u.keepReading}</button></div></div>`;};
+SCR.board=()=>{const u=UT(),b=st.bd;const c=vCity(b.region||RG().key);const L=LANG_NATIVE[st.lang]||'';
+ return `<div class="scr has-tab ${isKo()?'ko':''}">${tnav(`<button class="ibtn" data-act="bdretry" aria-label="${BTT().retry}">${ic('refresh',20)}</button>`)}
+ <div class="ttl"><div class="row" style="justify-content:space-between;align-items:center;gap:12px"><h1 class="h1 ${isKo()?'ko':''}">${u.commT}</h1>${hasApi()?`<button class="bd-wbtn" data-u="write" aria-label="${BTT().write}" title="${BTT().write}">${ic('pen',20,'#fff')}</button>`:''}</div><div class="sub">${ic('spot',14,'#E45C4E')}<span id="bdsub">${esc(u.commSub(c))}</span></div></div>
+ <div class="sheet" style="gap:14px">${topBanner()}
+  <span class="row small muted" style="gap:6px">${ic('globe',14,'#6E7472')}${esc(u.shownIn(L))}</span>
+  <div class="mtabs" role="tablist"><button class="mtab" role="tab" data-u="sort:latest" aria-selected="${b.sort==='latest'}">${u.latest}<i></i></button><button class="mtab" role="tab" data-u="sort:popular" aria-selected="${b.sort==='popular'}">${u.popular}<i></i></button></div>
+  <div id="bdlist" class="col" style="gap:10px"></div>
+  <div class="spacer"></div></div></div>${tabbar('board')}${b.gate?gateSheet():''}`;};
+
+/* ===== 글 보기 ===== */
+const repSheet=()=>{const u=UT(),r=st.bd.rep;if(!r)return '';return `<div class="sheetover" data-u="repx"><form class="bs" id="u2rep" role="dialog" aria-modal="true" style="max-height:92%;overflow-y:auto"><span class="grab"></span>
+ <span class="h1 ${isKo()?'ko':''}" style="font-size:24px">${r.type==='post'?u.repT:u.repTc}</span><span class="small muted" style="margin-top:-6px">${u.repSub}</span>
+ <div class="col" style="gap:8px" role="radiogroup" aria-label="${esc(u.reason)}">${u.reasons.map(([k,a,b],i)=>`<label class="choice u2-opt"><input type="radio" name="why" value="${k}" ${i===0?'checked':''}><span class="u2-rd"></span><span class="col" style="gap:2px"><span class="b">${a}</span><span class="small muted">${b}</span></span></label>`).join('')}</div>
+ <input class="in" name="note" maxlength="100" placeholder="${esc(u.otherPh)}" style="display:none" id="u2repnote">
+ <label class="choice u2-opt"><input type="checkbox" name="block" ${r.nick?'':'disabled'}><span class="u2-ck"></span><span class="col" style="gap:2px"><span class="b">${esc(u.block(r.nick||''))}</span><span class="small muted">${u.blockSub}</span></span></label>
+ <button class="btn dark" type="submit" style="background:var(--accent)">${u.sendRep}</button><button class="btn line" type="button" data-u="repx">${u.cancel}</button></form></div>`;};
+const offBox=()=>{const u=UT();return `<div class="card col" style="gap:8px;box-shadow:inset 0 0 0 1.5px var(--deep)"><span class="row serif" style="gap:8px;font-size:16px">${ic('info',18,'#22393A',2)}${u.offT}</span><span class="small" style="line-height:1.6">${u.offB}</span><div class="row" style="gap:8px"><a class="btn line sm grow" href="https://www.hikorea.go.kr" target="_blank" rel="noopener">${u.hiKorea}</a><a class="btn line sm grow" href="tel:1345">${u.call}</a></div></div>`;};
+st.bd.liked=(()=>{try{return JSON.parse(localStorage.getItem('al_bd_liked')||'{}')}catch(e){return {}}})();
+SCR.bpost=()=>{const t=BTT(),u=UT(),d=st.bd.post;const c=vCity(st.bd.region||RG().key);
+ const head=(rep='')=>nav(esc(u.commTitle(c)),{right:rep});
+ if(!d)return `<div class="scr ${isKo()?'ko':''}">${head()}<div class="sheet" style="margin-top:18px"><div class="mskel"></div><div class="mskel"></div></div></div>`;
+ if(d.err)return `<div class="scr ${isKo()?'ko':''}">${head()}<div class="sheet" style="margin-top:18px"><p class="small muted">${d.err==='gone'?t.gone:t.err}</p></div></div>`;
+ const p=d.post,o=!!st.bd.orig[p.id],v=vGet();const cm=d.comments.filter(x=>!bkHas(x));const liked=!!st.bd.liked[p.id];const saved=bdPref('nick')&&bdPref('pw');
+ return `<div class="scr ${isKo()?'ko':''}">${head(`<button class="ibtn" data-u="rep:post:${p.id}" aria-label="${esc(t.report)}">${ic('flag',20)}</button>`)}
+ <div class="ttl"><h1 class="bd-h">${esc(bdShow(p,'title'))}</h1><div class="sub">${avatar(p,20)}<b style="color:var(--ink)">${esc(p.nick)}</b>${resBadge(p,true)}<span>· ${esc(ago(p.at))}${p.edited?` · ${t.editedL}`:''}</span><span>(${esc(p.ip)})</span></div></div>
+ <div class="sheet" style="gap:16px">
+  ${p.tr?`<div class="row small muted" style="gap:8px">${ic('globe',14,'#6E7472')}<span class="grow">${esc(o?LANG_NATIVE[p.lang]||'':u.autoTr(LANG_NATIVE[p.lang]||''))}</span><button class="b small bd-act" data-bdorig="${p.id}" style="color:var(--deep)">${o?u.showTr:u.showOrig}</button></div>`:''}
+  <div class="bd-body">${esc(bdShow(p,'body'))}</div>
+  ${offNeed(p)?offBox():''}
+  <div class="row" style="gap:12px;flex-wrap:wrap">${p.helpful!=null?`<button class="btn sm ${liked?'dark':'line'}" data-u="like:${p.id}" aria-pressed="${liked}" style="width:auto">${ic('heart',16,liked?'#fff':'#22393A',2)}${u.helpful} ${p.helpful}</button>`:''}<span class="grow"></span>
+   <button class="b tiny muted bd-act" data-bdedit="${p.id}">${ic('pen',13,'#6E7472')}<span>${t.edit}</span></button><button class="b tiny muted bd-act" data-bddel="post:${p.id}">${ic('trash',13,'#6E7472')}<span>${t.del}</span></button></div>
+  ${bdAskBox('post',p.id)}
+  <div class="h2"><span>${u.comments}</span><span class="serif" style="font-size:13px">${cm.length}</span></div>
+  <div class="col" style="gap:8px">${cm.length?cm.map(x=>`<div class="bd-cmt"><span class="bd-who">${avatar(x,18)}<b style="color:var(--ink)">${esc(x.nick)}</b>${resBadge(x)}<span>· ${esc(ago(x.at))}</span><span class="bd-ip">(${esc(x.ip)})</span></span><div class="bd-cb">${esc(x.tr&&!o?x.tr.body:x.body)}</div><span class="row tiny muted" style="gap:10px">${x.tr&&!o?`<span>${esc(u.trFrom(LANG_NATIVE[x.lang]||''))}</span>`:''}<span class="grow"></span><button class="bd-act" data-u="rep:comment:${x.id}:${esc(x.nick)}|${esc(x.ip)}">${t.report}</button><button class="bd-act" data-bddel="comment:${x.id}">${t.del}</button></span>${bdAskBox('comment',x.id)}</div>`).join(''):`<span class="small muted">${t.noCmt}</span>`}</div>
+  <a class="tiny muted" href="${rightsHref(p.id)}" style="text-decoration:underline;align-self:flex-start">${BXT().rights}</a>
+  <div class="spacer"></div>
+ </div>
+ <form class="u2-cbar" id="bdcf">${v?`${saved?`<input type="hidden" name="nick" value="${esc(bdPref('nick'))}"><input type="hidden" name="pw" value="${esc(bdPref('pw'))}">`:`<div class="row" style="gap:6px"><input class="in" name="nick" maxlength="12" placeholder="${t.nick}" required><input class="in" name="pw" type="password" maxlength="40" placeholder="${t.pw}" required></div>`}
+  <div class="row" style="gap:8px"><input class="in grow" name="body" maxlength="500" placeholder="${esc(u.cmtPh)}" required autocomplete="off"><button class="btn dark sq" type="submit" aria-label="${esc(t.send)}" style="height:46px;width:46px;border-radius:14px">${ic('send',20,'#fff',2)}</button></div>`
+  :`<button type="button" class="btn line" data-u="gate">${ic('lock',16,'#22393A')}${u.verifyCmt}</button>`}</form>
+ </div>${repSheet()}${st.bd.gate?gateSheet():''}`;};
+
+/* ===== 글쓰기 ===== */
+SCR.bwrite=()=>{const t=BTT(),u=UT(),E=st.bd.edit;const c=vCity(st.bd.region||RG().key);const saved=bdPref('nick')&&bdPref('pw');
+ return `<div class="scr ${isKo()?'ko':''}"><form id="bdwf" class="col" style="flex:1 0 auto">
+ ${nav(T().back||'',{right:`<button class="btn dark sm" type="submit" id="bdsend" style="width:auto;padding:0 18px">${E?t.save:u.post}</button>`})}
+ ${ttl(E?t.editT:u.newPost,`<span>${esc(u.postingTo(c))}</span>`,{pin:true})}
+ <div class="sheet" style="gap:12px">
+  <span class="small muted" style="line-height:1.55">${esc(u.postingSub(c))}</span>
+  ${E?`<input type="hidden" name="nick" value=""><input class="in" name="pw" type="password" maxlength="40" placeholder="${t.pw}" value="${esc(bdPref('pw'))}" required>`
+   :`<details class="card u2-np" ${saved?'':'open'}><summary>${avatar({country:myCountry()},22)}<span class="b grow">${esc(bdPref('nick')||t.nick)}</span>${ic('chevD',16,'#6E7472')}</summary><span class="tiny muted" style="display:block;margin-top:8px">${u.nickPw}</span><div class="row" style="gap:6px;margin-top:6px"><input class="in" name="nick" maxlength="12" placeholder="${t.nick}" value="${esc(bdPref('nick'))}" autocomplete="nickname" required style="background:#fff"><input class="in" name="pw" type="password" maxlength="40" placeholder="${t.pw}" value="${esc(bdPref('pw'))}" autocomplete="new-password" required style="background:#fff"></div></details>`}
+  <input class="in" name="title" maxlength="60" placeholder="${esc(u.titlePh)}" value="${E?esc(E.title):''}" required>
+  <textarea class="in" name="body" maxlength="2000" rows="8" placeholder="${esc(u.bodyPh)}" required style="resize:vertical;line-height:1.6">${E?esc(E.body):''}</textarea>
+  <div class="card col u2-warn" id="u2money" hidden><span class="row b" style="gap:8px">${ic('alert',18,'#E45C4E',2)}${u.moneyT}</span><span class="small" style="line-height:1.6">${u.moneyB}</span></div>
+  <div class="row tiny muted" style="gap:8px;align-items:flex-start;line-height:1.55">${ic('lock',14,'#6E7472')}<span>${u.noContact}</span></div>
+  <div class="card tiny" style="line-height:1.6">${t.rules}<br><br>${BXT().rightsInfo}</div>
+  <span class="tiny muted" style="align-self:flex-end">${esc(u.writingIn(LANG_NATIVE[st.lang]||''))}</span>
+  <div class="spacer"></div>
+ </div></form></div>`;};
+
+/* ===== 동네 인증 ===== */
+function vStart(){st.bd.gate=false;st.v={pending:null,busy:false,agree:false,err:''};go('vexp');}
+SCR.vexp=()=>{const u=UT(),V=st.v;return `<div class="scr ${isKo()?'ko':''}">${nav(T().back||'')}${ttl(u.vT,`<span>${u.vB}</span>`,{eye:BTT().t})}
+ <div class="sheet">
+  <div class="card col" style="gap:10px"><span class="row serif" style="gap:8px;font-size:16px">${ic('shield',18,'#22393A',2)}${u.howT}</span>${u.how.map((x,i)=>`<span class="row small" style="gap:10px;align-items:flex-start;line-height:1.5"><span class="serif" style="color:var(--accent)">${i+1}</span><span>${x}</span></span>`).join('')}</div>
+  ${V.err?`<div class="card u2-warn small">${esc(V.err)}</div>`:''}
+  <div class="spacer"></div>
+  <label class="u2-agree"><input type="checkbox" id="vagree" ${V.agree?'checked':''}><span class="u2-ck"></span><span>${u.agree} <button type="button" class="u2-link" data-go="priv">${PT().row}</button> <b style="color:var(--accent)">${u.req}</b></span></label>
+  <button class="btn dark" data-u="vlocate" ${V.agree&&!V.busy?'':'disabled'}>${V.busy?`<span class="u2-spin"></span>${u.locating}`:`${ic('target',20,'#fff',2)}${u.checkLoc}`}</button>
+ </div></div>`;};
+async function vLocate(){const u=UT(),V=st.v;if(V.busy)return;V.busy=true;V.err='';render();
+ let key=null,inKorea=true;
+ try{if(!window.isSecureContext||!navigator.geolocation)throw 0;
+  const p=await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{enableHighAccuracy:false,timeout:12000,maximumAge:0}));
+  const N=await loadNaver();const a=N?await revGeo(N,p.coords.latitude,p.coords.longitude):null;
+  if(a){inKorea=a.inKorea;if(a.inKorea)key=regionOf(a.full).key;}else if(window.__PREVIEW_REGION)key=window.__PREVIEW_REGION; // 미리보기 전용(지도 API 없음)
+ }catch(e){}
+ V.busy=false;if(cur()!=='vexp'&&cur()!=='vmap')return;
+ if(!key){V.err=inKorea?u.locFail:u.outside;if(cur()==='vmap')st.stack.pop();render();return;}
+ V.pending={key};if(cur()==='vmap')render();else go('vmap');}
+
+const vMapArt=()=>`<svg class="u2-map" viewBox="0 0 390 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="390" height="260" fill="#F3F2EF"/>
+ <rect x="24" y="24" width="110" height="80" rx="14" fill="#E4E8E3"/><rect x="250" y="30" width="116" height="70" rx="14" fill="#E9E7E2"/><rect x="30" y="170" width="100" height="70" rx="14" fill="#E9E7E2"/><rect x="250" y="160" width="120" height="80" rx="14" fill="#E4E8E3"/>
+ <path d="M0 150L390 118M0 248L390 258M222 0L180 260" stroke="#fff" stroke-width="14"/><circle cx="198" cy="132" r="66" fill="#E45C4E" fill-opacity=".12" stroke="#E45C4E" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="198" cy="132" r="10" fill="#22393A" stroke="#fff" stroke-width="4"/></svg>`;
+SCR.vmap=()=>{const u=UT(),V=st.v;const key=V.pending&&V.pending.key;if(!key)return SCR.vexp();const r=regionOf(key+' ');const c=vCity(key);
+ return `<div class="scr ${isKo()?'ko':''}">${nav(T().back||'')}${ttl(esc(c),`<span>${esc([r.a1,r.koFull].filter(Boolean).join(' · '))}</span>`,{eye:u.youIn,pin:true})}
+ <div class="sheet"><div class="u2-mapw">${vMapArt()}</div>
+  <div class="row small muted" style="gap:8px;align-items:flex-start;line-height:1.55">${ic('lock',14,'#6E7472')}<span>${esc(u.onlySaved(c))}</span></div>
+  <div class="spacer"></div>
+  <button class="btn dark" data-u="vok">${esc(u.verifyAs(c))}</button><button class="btn line" data-u="vlocate">${V.busy?u.locating:u.checkAgain}</button></div></div>`;};
+SCR.vdone=()=>{const u=UT(),v=vGet();if(!v)return SCR.vexp();const c=vCity(v.key);const nick=bdPref('nick');
+ return `<div class="scr ${isKo()?'ko':''}">${nav('',{right:''}).replace(/<button class="ibtn" data-act="back"[^]*?<\/button>/,'<span style="width:40px"></span>')}${ttl(u.welcome,`<span>${esc(u.welcomeB(c))}</span>`,{eye:BTT().t})}
+ <div class="sheet">
+  <div class="card row" style="gap:14px">${avatar({country:myCountry()},44)}<span class="col" style="gap:4px"><span class="serif" style="font-size:17px">${esc(nick||u.you)}</span>${resBadge({resident:true,region:v.key},true)}</span></div>
+  <div class="col" style="gap:10px">${u.done(c).map(x=>`<span class="row small" style="gap:10px">${ic('check',18,'#22393A',2.2)}${esc(x)}</span>`).join('')}</div>
+  <div class="spacer"></div><button class="btn dark" data-u="first">${ic('pen',18,'#fff')}${u.firstPost}</button></div></div>`;};
+
+/* ===== 일자리 = 예전 화면 그대로 + 탭 첫 화면 위쪽 줄 + "돈 내지 마세요" 안내 ===== */
+const _jobsOld=SCR.jobs;
+SCR.jobs=()=>{const u=UT();return _jobsOld().replace(nav(T().menu),tnav(langPill())).replace('<div class="scr ','<div class="scr has-tab ')
+ .replace('<div id="joblist"',`<div class="card row u2-warn" style="gap:10px;align-items:flex-start">${ic('alert',18,'#E45C4E',2)}<span class="small" style="line-height:1.55">${esc(u.neverPay)} <button class="u2-link" data-go="offices">${u.getHelp}</button></span></div><div id="joblist"`)+tabbar('jobs');};
+
+/* 글·댓글에 기기에서 인증한 시를 함께 보냄 (서버가 확인·저장하는 작업은 아직 — 지금 서버는 이 값을 무시) */
+const _bdApi0=bdApi;
+bdApi=function(path,body){if(body&&(path==='/board/write'||path==='/board/comment')){const v=vGet();body={...body,verified:v?v.key:''};}return _bdApi0(path,body);};
+
+/* ===== 동작 ===== */
+app.addEventListener('click',e=>{const el=e.target.closest('[data-u]');if(!el||!app.contains(el))return;
+ // 시트 바깥(어두운 부분)을 누를 때만 닫기
+ if((el.dataset.u==='gatex'||el.dataset.u==='repx')&&el.classList.contains('sheetover')&&e.target!==el)return;
+ const [a,...r]=el.dataset.u.split(':');const u=UT();
+ if(a==='tab')goTab(r[0]);
+ else if(a==='sort'){st.bd.sort=r[0];app.querySelectorAll('[data-u^="sort:"]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.u==='sort:'+r[0])));bdPaint();}
+ else if(a==='write'||a==='gate'){if(!vGet()){st.bd.gate=true;render();return;}st.bd.edit=null;go('bwrite');}
+ else if(a==='gatex'){st.bd.gate=false;render();}
+ else if(a==='vstart')vStart();
+ else if(a==='vlocate')vLocate();
+ else if(a==='vok'){const k=st.v.pending&&st.v.pending.key;if(!k)return;vSet({key:k,at:new Date().toISOString()});st.v.pending=null;if(st.bd.region!==k){st.bd.region=null;st.bd.list=null;}
+  const base=st.stack.filter(x=>!/^(vexp|vmap)$/.test(x));st.stack=[...base,'vdone'];render();}
+ else if(a==='first'){st.bd.edit=null;st.stack=['home','board','bwrite'];render();}
+ else if(a==='rep'){const [ty,id,who]=[r[0],+r[1],r.slice(2).join(':')];let nick='',ip='';if(ty==='post'){const p=st.bd.post&&st.bd.post.post;if(p){nick=p.nick;ip=p.ip;}}else if(who){[nick,ip]=who.split('|');}
+  st.bd.rep={type:ty,id,nick,ip};render();}
+ else if(a==='repx'){st.bd.rep=null;render();}
+ else if(a==='like'){const id=+r[0],p=st.bd.post&&st.bd.post.post;if(!p||p.id!==id)return;const on=!st.bd.liked[id];st.bd.liked[id]=on;p.helpful=Math.max(0,(p.helpful||0)+(on?1:-1));
+  try{localStorage.setItem('al_bd_liked',JSON.stringify(st.bd.liked))}catch(e){}bdApi('/board/helpful',{id,on});render();}
+});
+app.addEventListener('change',e=>{const x=e.target;if(!x)return;
+ if(x.id==='vagree'){st.v.agree=x.checked;const b=app.querySelector('[data-u="vlocate"]');if(b)b.disabled=!x.checked||st.v.busy;}
+ if(x.name==='why'&&x.form&&x.form.id==='u2rep'){const n=document.getElementById('u2repnote');if(n)n.style.display=x.value==='other'?'':'none';}});
+app.addEventListener('input',e=>{const x=e.target;if(!x)return;
+ if(x.id==='u2q'){st.q=x.value;const r=document.getElementById('u2res');if(r){r.innerHTML=searchRes(st.q);tagFx(r);}}
+ if(x.form&&x.form.id==='bdwf'&&(x.name==='title'||x.name==='body')){const f=x.form;const m=document.getElementById('u2money');if(m)m.hidden=!MONEY_RE.test(`${f.title.value} ${f.body.value}`);}});
+app.addEventListener('submit',e=>{const f=e.target;if(!f||f.id!=='u2rep')return;e.preventDefault();const r=st.bd.rep;if(!r)return;const v=Object.fromEntries(new FormData(f));
+ bdApi('/board/report',{type:r.type,id:r.id,reason:v.why,note:String(v.note||'').slice(0,100)}).then(x=>{toast(x.ok?BTT().reported:bdErr(x));});
+ if(v.block&&r.nick){bkAdd({nick:r.nick,ip:r.ip});setTimeout(()=>toast(UT().blocked),2300);if(r.type==='post'){st.bd.rep=null;st.bd.list=null;back();return;}}
+ st.bd.rep=null;render();});
+
+/* 화면을 그린 뒤 */
+const _render0=render;
+render=function(){const n=cur();
+ _render0();
+ if(n==='home'){if(jobsOn()&&!st.jobs.data&&!st.jobs.loading)jLoad().then(homeFill);
+  if(boardOn()&&hasApi()&&!st.bd.list&&!st.bd.err)bdLoad().then(homeFill);}
+ if(n==='search'){const i=document.getElementById('u2q');if(i){i.focus();const l=i.value.length;try{i.setSelectionRange(l,l)}catch(e){}}if(!st.bd.list&&hasApi()&&boardOn())bdLoad().then(()=>{const r=document.getElementById('u2res');if(r)r.innerHTML=searchRes(st.q);});}
+};
+
 
 function render(){syncHist();syncBrand();clearInterval(bgTimer);clearTimeout(scanTimer);clearTimeout(arrTimer);scanSeq++;const n=cur();if(n!=='w2')stopCam();if(n!=='rules')st.rulesDraft=null;
  app.className='l-'+(st.lang||'en');document.documentElement.lang=st.lang||'ko';app.innerHTML=SCR[n]();
